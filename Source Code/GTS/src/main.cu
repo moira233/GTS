@@ -1,6 +1,5 @@
 // GTS index construction and similarity search with GTS
 // Created on 24-01-05
-
 #include <chrono>
 #include <cuda_runtime_api.h>
 #include <device_launch_parameters.h>

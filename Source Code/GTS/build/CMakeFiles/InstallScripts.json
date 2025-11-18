@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/mzhou/GTS/Source Code/GTS/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

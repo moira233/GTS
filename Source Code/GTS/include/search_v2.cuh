@@ -2,6 +2,7 @@
 // Created on 24-01-05
 
 #pragma once
+
 #include <cuda_runtime_api.h>
 #include <device_launch_parameters.h>
 #include <device_functions.h>
@@ -16,13 +17,13 @@
 using namespace std;
 
 stack<int> st;			  // Instead of recursive calls, control the query interval of each layer (qs, qe, cur_level, qnum_up, offset_n, qs_up, size_a).
-int *res;				  // The output result of range query.
-float *res_dis;			  // The output result of knn query.
+int *res = NULL;				  // The output result of range query.
+float *res_dis= NULL;			  // The output result of knn query.
 int qs, qe;				  // The start id and the end id of query at each process.
-int *p_list;			  // The total list of queries to process for all layers.
-double *p_list_k;		  // The total list of queries to process for all layers for knn queries.
+int *p_list= NULL;			  // The total list of queries to process for all layers.
+double *p_list_k= NULL;		  // The total list of queries to process for all layers for knn queries.
 int size_avg;			  // The average size of remaining levels.
-int *size_list;			  // The real size of each level.
+int *size_list= NULL;			  // The real size of each level.
 int qnum_l;				  // The number of queries that can be processed simultaneously at the current layer.
 int qnum_up;			  // The number of queries that can be processed simultaneously at the upper layer.
 int nnum_l;				  // The number of nodes at the current level.
@@ -31,7 +32,7 @@ int offset_p;			  // The offset of the starting position of the p_list at curren
 int offset_up_p;		  // The offset of the starting position of the p_list at upper layer.
 int offset_n;			  // The offset of the starting position of the node_list at current layer.
 int qs_up;				  // The start id of query at upper layer.
-float *disk;			  // The distance to the current k-th neighbor.
+float *disk= NULL;			  // The distance to the current k-th neighbor.
 bool update_disk = false; // The flag to determine whether the disk has been updated.
 float input_size = 0;
 
@@ -1007,12 +1008,12 @@ void searchIndexKnnV2(short *data_d, TN *node_list, int *id_list, int *max_node_
 	CHECK(cudaMemset(size_list, 0, (tree_h + 1) * sizeof(int)));
 	// CHECK(cudaMemset(p_list, 0, size_a * sizeof(int)));
 	size_list[0] = qnum;
-	size_a -= qnum;
+	size_a -= qnum;//总查询数目
 	size_avg = size_a / tree_h;
 	nnum_l = TREE_ORDER;
-	qnum_l = min(size_avg / (nnum_l + nnum_l / TREE_ORDER * 3), qnum);
-	size_a -= qnum_l * (nnum_l + nnum_l / TREE_ORDER);
-	size_list[1] = qnum_l * (nnum_l + nnum_l / TREE_ORDER);
+	qnum_l = min(size_avg / (nnum_l + nnum_l / TREE_ORDER * 3), qnum);//最大可容纳的批处理查询数目
+	size_a -= qnum_l * (nnum_l + nnum_l / TREE_ORDER);//剩下的可用空间
+	size_list[1] = qnum_l * (nnum_l + nnum_l / TREE_ORDER);//第一层占据的空间
 	for (int i = 0; i < qnum; i += qnum_l)
 	{
 		int end = min(i + qnum_l - 1, qnum - 1);

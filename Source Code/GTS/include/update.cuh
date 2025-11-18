@@ -2,6 +2,7 @@
 // Created on 24-01-05
 
 #pragma once
+
 #include <chrono>
 #include <cuda_runtime_api.h>
 #include <device_launch_parameters.h>
@@ -12,6 +13,7 @@
 #include "tree.cuh"
 #include "search_naive.cuh"
 #include "config.cuh"
+
 
 __managed__ int MAX_IN_SIZE = 10;
 

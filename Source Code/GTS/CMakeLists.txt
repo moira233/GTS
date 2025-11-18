@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.2)
+cmake_minimum_required(VERSION 3.5)
 project(GTS LANGUAGES CXX CUDA)
 
 set(CMAKE_CXX_STANDARD 14)
@@ -6,14 +6,20 @@ set(CMAKE_CUDA_STANDARD 11)
 set(CUDA_SEPARABLE_COMPILATION ON)
 
 set(EXECUTABLE_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/bin)
-aux_source_directory(src SRC_LIST)
+
+# 包含 include/ 目录，以便找到 .cuh 头文件
 include_directories(include)
 
-#find_package(OpenCV 4 REQUIRED)
-#include_directories(${OpenCV_INCLUDE_DIRS})
-#message(STATUS "include:${OpenCV_INCLUDE_DIRS}")
-#link_libraries(${OpenCV_LIBS})
+# 显式创建原始的可执行文件
+add_executable(GTS src/main.cu)
 
-add_executable(${PROJECT_NAME} ${SRC_LIST})
+# 显式创建新的、带分析功能的可执行文件
+add_executable(GTS_Profiled src/main_profiling.cu)
 
-target_compile_options(${PROJECT_NAME} PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=-O2>)
+# 显式创建新的、带分析功能的可执行文件
+add_executable(GTS_Profiled_v1 src/main_profiling_v1.cu)
+
+# 为两个目标都应用编译选项
+target_compile_options(GTS PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=-O2>)
+target_compile_options(GTS_Profiled PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=-O2>)
+target_compile_options(GTS_Profiled_v1 PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=-O2>)

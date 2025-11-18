@@ -49,7 +49,7 @@ Here is a specific example for GTS index construction and similarity search.
 
 ```shell
 cd GTS
-bin/GTS ../Datasets/sbw_example.txt ../Datasets/sbw_example_qid.txt 0 8 cost_q_k.txt
+bin/GTS ../../Datasets/sbw_example.txt ../../Datasets/sbw_example_qid.txt 0 8 cost_q_k.txt
 ```
 
 ### Index Updating

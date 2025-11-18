@@ -23,6 +23,92 @@ void split(const string str, vector<string> &res, const char pattern)
 		res.push_back(temp);
 	return;
 }
+// Load data file (*** 这是更新后的函数 ***)
+// 此版本用于读取 .fvecs 格式的二进制文件
+void load_fvecs(char *file, int *&data_info, short *&data_d, char *&data_s, int *&size_s)
+{
+	// 1. 为 data_info 分配内存 (维度, 数据点总数, 距离类型)
+	cudaMallocManaged((void **)&data_info, 3 * sizeof(int));
+
+	// 2. 设置距离类型Dis
+	data_info[2] = 2;
+
+	// 3. 以二进制模式打开文件
+	ifstream in(file, ios::binary);
+	if (!in.is_open())
+	{
+		std::cout << "open file error" << std::endl;
+		exit(-1);
+	}
+
+	cout << "Loading data file (binary format)..." << endl;
+
+	int dim;
+	// 4. 读取第一个整数，即维度 (dim)
+	in.read((char*)&dim, sizeof(int));
+	if (in.gcount() != sizeof(int)) {
+		std::cout << "Error reading dimension or empty file" << std::endl;
+		in.close();
+		exit(-1);
+	}
+
+	data_info[0] = dim; // 维度 (例如 SIFT 为 128)
+
+	// 5. 根据文件总大小计算向量总数 (n)
+	in.seekg(0, ios::end);
+	long long fsize = in.tellg();
+	in.seekg(0, ios::beg); //
+	
+	// 注意：根据 config.cuh, 'short' 被定义为 'float' (sizeof=4)
+	long long vector_size_bytes = sizeof(int) + (long long)dim * sizeof(short); 
+	std::cout << "Vector size in bytes (including dimension integer): " << vector_size_bytes << std::endl;
+	int n = static_cast<int>(fsize / vector_size_bytes);
+
+	if (fsize % vector_size_bytes != 0) {
+         std::cout << "Warning: File size is not an exact multiple of vector size. File might be corrupt." << std::endl;
+    }
+
+	data_info[1] = n; // 数据点总数
+
+	cout << "Dataset loaded: " << n << " points, " << dim << " dimensions." << endl;
+
+	// 6. 为 data_d (short* 实际上是 float*) 分配内存
+	cudaMallocManaged((void **)&data_d, (long long)n * dim * sizeof(short));
+
+	// 7. SIFT 是数值数据，不需要 data_s 和 size_s
+	data_s = NULL;
+	size_s = NULL;
+
+	// 8. 循环读取所有向量
+	for (int i = 0; i < n; i++) {
+		// 读取并忽略每个向量开头的维度整数 (4 字节)
+		in.ignore(sizeof(int)); 
+		
+		// 读取 'dim' 个浮点数 ('short' 类型)
+		in.read((char*)(data_d + (long long)i * dim), (long long)dim * sizeof(short));
+
+		if (in.gcount() != (long long)dim * sizeof(short)) {
+             std::cout << "Error reading vector data for index " << i << std::endl;
+             break;
+        }
+		// // --- 您要添加的调试代码在这里 ---
+        // // 仅打印前3个向量，每个向量的前5个维度，以避免刷屏
+        // if (i  > 999995 && i < 1000000) 
+        // {
+        //     std::cout << "DEBUG: Vector " << i << " [";
+        //     for (int j = 0; j < 128; j++)
+        //     {
+        //         // 因为 config.cuh 生效，data_d 在此文件中就是 float*
+        //         // (long long)i * dim + j 是访问第i个向量的第j维
+        //         std::cout << data_d[(long long)i * dim + j] << ", ";
+        //     }
+        //     std::cout << " ... ]" << std::endl;
+        // }
+	}
+
+	
+	in.close();
+}
 
 // Load data file
 void load(char *file, int *&data_info, short *&data_d, char *&data_s, int *&size_s)
@@ -86,9 +172,7 @@ void load(char *file, int *&data_info, short *&data_d, char *&data_s, int *&size
 					stringstream ss(r);
 					float number;
 					ss >> number;
-
 					*(data_d + (i - 1) * data_info[0] + j) = number;
-
 					j++;
 				}
 			}

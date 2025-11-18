@@ -2,6 +2,7 @@
 // Created on 24-01-05
 
 #pragma once
+
 #include <cuda_runtime_api.h>
 #include <device_launch_parameters.h>
 #include <device_functions.h>

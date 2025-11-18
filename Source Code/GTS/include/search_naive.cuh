@@ -9,9 +9,10 @@
 #include <thrust/device_vector.h>
 #include <thrust/execution_policy.h>
 #include <thrust/sort.h>
+#include "config.cuh"
 #include "file.cuh"
 #include "tree.cuh"
-#include "config.cuh"
+
 
 // Result struct
 typedef struct Object
