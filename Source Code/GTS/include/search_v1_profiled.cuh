@@ -102,33 +102,33 @@ __global__ void findNextRnn(int *query_node_list, int start_idx, TN *node_list, 
 				}
 				dis_q = abs(acos(dis_q) * 180 / 3.1415926);
 			}
-			else if (data_info[2] == 6)
-			{
-				int n = size_s[node.pid];
-				int m = size_s[qid_list[query_id]];
-				int table[M][M];
-				if (n == 0)
-					dis_q = m;
-				if (m == 0)
-					dis_q = n;
-				if (n != 0 && m != 0)
-				{
-					for (int j = 0; j <= n; j++)
-						table[j][0] = j;
-					for (int k = 0; k <= m; k++)
-						table[0][k] = k;
-					for (int j = 1; j <= n; j++)
-					{
-						for (int k = 1; k <= m; k++)
-						{
-							int cost = (data_s[node.pid * M + j - 1] == data_s[qid_list[query_id] * M + k - 1]) ? 0 : 1;
-							table[j][k] = 1 + min(table[j - 1][k], table[j][k - 1]);
-							table[j][k] = min(table[j - 1][k - 1] + cost, table[j][k]);
-						}
-					}
-					dis_q = table[n][m];
-				}
-			}
+			// else if (data_info[2] == 6)
+			// {
+			// 	int n = size_s[node.pid];
+			// 	int m = size_s[qid_list[query_id]];
+			// 	int table[M][M];
+			// 	if (n == 0)
+			// 		dis_q = m;
+			// 	if (m == 0)
+			// 		dis_q = n;
+			// 	if (n != 0 && m != 0)
+			// 	{
+			// 		for (int j = 0; j <= n; j++)
+			// 			table[j][0] = j;
+			// 		for (int k = 0; k <= m; k++)
+			// 			table[0][k] = k;
+			// 		for (int j = 1; j <= n; j++)
+			// 		{
+			// 			for (int k = 1; k <= m; k++)
+			// 			{
+			// 				int cost = (data_s[node.pid * M + j - 1] == data_s[qid_list[query_id] * M + k - 1]) ? 0 : 1;
+			// 				table[j][k] = 1 + min(table[j - 1][k], table[j][k - 1]);
+			// 				table[j][k] = min(table[j - 1][k - 1] + cost, table[j][k]);
+			// 			}
+			// 		}
+			// 		dis_q = table[n][m];
+			// 	}
+			// }
 
 			float dis_lb = node.min_dis - dis_q;
 			dis_lb = max(dis_lb, 0.0);
@@ -278,33 +278,33 @@ __global__ void getQpDis(int start_idx, TN *node_list, short *data_d, int *qid_l
 				}
 				dis_q = abs(acos(dis_q) * 180 / 3.1415926);
 			}
-			else if (data_info[2] == 6)
-			{
-				int n = size_s[node.pid];
-				int m = size_s[qid_list[query_id]];
-				int table[M][M];
-				if (n == 0)
-					dis_q = m;
-				if (m == 0)
-					dis_q = n;
-				if (n != 0 && m != 0)
-				{
-					for (int j = 0; j <= n; j++)
-						table[j][0] = j;
-					for (int k = 0; k <= m; k++)
-						table[0][k] = k;
-					for (int j = 1; j <= n; j++)
-					{
-						for (int k = 1; k <= m; k++)
-						{
-							int cost = (data_s[node.pid * M + j - 1] == data_s[qid_list[query_id] * M + k - 1]) ? 0 : 1;
-							table[j][k] = 1 + min(table[j - 1][k], table[j][k - 1]);
-							table[j][k] = min(table[j - 1][k - 1] + cost, table[j][k]);
-						}
-					}
-					dis_q = table[n][m];
-				}
-			}
+			// else if (data_info[2] == 6)
+			// {
+			// 	int n = size_s[node.pid];
+			// 	int m = size_s[qid_list[query_id]];
+			// 	int table[M][M];
+			// 	if (n == 0)
+			// 		dis_q = m;
+			// 	if (m == 0)
+			// 		dis_q = n;
+			// 	if (n != 0 && m != 0)
+			// 	{
+			// 		for (int j = 0; j <= n; j++)
+			// 			table[j][0] = j;
+			// 		for (int k = 0; k <= m; k++)
+			// 			table[0][k] = k;
+			// 		for (int j = 1; j <= n; j++)
+			// 		{
+			// 			for (int k = 1; k <= m; k++)
+			// 			{
+			// 				int cost = (data_s[node.pid * M + j - 1] == data_s[qid_list[query_id] * M + k - 1]) ? 0 : 1;
+			// 				table[j][k] = 1 + min(table[j - 1][k], table[j][k - 1]);
+			// 				table[j][k] = min(table[j - 1][k - 1] + cost, table[j][k]);
+			// 			}
+			// 		}
+			// 		dis_q = table[n][m];
+			// 	}
+			// }
 		}
 
 		qp_id[query_id * pnum_level_total + i] = i;
@@ -406,33 +406,33 @@ __global__ void leafProcessRnn(int *query_lnode, TN *node_list, int *id_list, in
 				}
 				result = abs(acos(result) * 180 / 3.1415926);
 			}
-			else if (data_info[2] == 6)
-			{
-				int n = size_s[data_id];
-				int m = size_s[qid];
-				int table[M][M];
-				if (n == 0)
-					result = m;
-				if (m == 0)
-					result = n;
-				if (n != 0 && m != 0)
-				{
-					for (int j = 0; j <= n; j++)
-						table[j][0] = j;
-					for (int k = 0; k <= m; k++)
-						table[0][k] = k;
-					for (int j = 1; j <= n; j++)
-					{
-						for (int k = 1; k <= m; k++)
-						{
-							int cost = (data_s[data_id * M + j - 1] == data_s[qid * M + k - 1]) ? 0 : 1;
-							table[j][k] = 1 + min(table[j - 1][k], table[j][k - 1]);
-							table[j][k] = min(table[j - 1][k - 1] + cost, table[j][k]);
-						}
-					}
-					result = table[n][m];
-				}
-			}
+			// else if (data_info[2] == 6)
+			// {
+			// 	int n = size_s[data_id];
+			// 	int m = size_s[qid];
+			// 	int table[M][M];
+			// 	if (n == 0)
+			// 		result = m;
+			// 	if (m == 0)
+			// 		result = n;
+			// 	if (n != 0 && m != 0)
+			// 	{
+			// 		for (int j = 0; j <= n; j++)
+			// 			table[j][0] = j;
+			// 		for (int k = 0; k <= m; k++)
+			// 			table[0][k] = k;
+			// 		for (int j = 1; j <= n; j++)
+			// 		{
+			// 			for (int k = 1; k <= m; k++)
+			// 			{
+			// 				int cost = (data_s[data_id * M + j - 1] == data_s[qid * M + k - 1]) ? 0 : 1;
+			// 				table[j][k] = 1 + min(table[j - 1][k], table[j][k - 1]);
+			// 				table[j][k] = min(table[j - 1][k - 1] + cost, table[j][k]);
+			// 			}
+			// 		}
+			// 		result = table[n][m];
+			// 	}
+			// }
 
 			if (result <= r)
 			{
@@ -521,33 +521,33 @@ __global__ void leafProcessKnn(int *query_lnode, TN *node_list, int *id_list, in
 				}
 				result = abs(acos(result) * 180 / 3.1415926);
 			}
-			else if (data_info[2] == 6)
-			{
-				int n = size_s[data_id];
-				int m = size_s[qid];
-				int table[M][M];
-				if (n == 0)
-					result = m;
-				if (m == 0)
-					result = n;
-				if (n != 0 && m != 0)
-				{
-					for (int j = 0; j <= n; j++)
-						table[j][0] = j;
-					for (int k = 0; k <= m; k++)
-						table[0][k] = k;
-					for (int j = 1; j <= n; j++)
-					{
-						for (int k = 1; k <= m; k++)
-						{
-							int cost = (data_s[data_id * M + j - 1] == data_s[qid * M + k - 1]) ? 0 : 1;
-							table[j][k] = 1 + min(table[j - 1][k], table[j][k - 1]);
-							table[j][k] = min(table[j - 1][k - 1] + cost, table[j][k]);
-						}
-					}
-					result = table[n][m];
-				}
-			}
+			// else if (data_info[2] == 6)
+			// {
+			// 	int n = size_s[data_id];
+			// 	int m = size_s[qid];
+			// 	int table[M][M];
+			// 	if (n == 0)
+			// 		result = m;
+			// 	if (m == 0)
+			// 		result = n;
+			// 	if (n != 0 && m != 0)
+			// 	{
+			// 		for (int j = 0; j <= n; j++)
+			// 			table[j][0] = j;
+			// 		for (int k = 0; k <= m; k++)
+			// 			table[0][k] = k;
+			// 		for (int j = 1; j <= n; j++)
+			// 		{
+			// 			for (int k = 1; k <= m; k++)
+			// 			{
+			// 				int cost = (data_s[data_id * M + j - 1] == data_s[qid * M + k - 1]) ? 0 : 1;
+			// 				table[j][k] = 1 + min(table[j - 1][k], table[j][k - 1]);
+			// 				table[j][k] = min(table[j - 1][k - 1] + cost, table[j][k]);
+			// 			}
+			// 		}
+			// 		result = table[n][m];
+			// 	}
+			// }
 
 			if (result <= dis_k[query_id[0]])
 			{
@@ -750,353 +750,575 @@ __global__ void checkRes(int *qresult_idx, int num)
 
 // Range query
 void searchIndexRnn(short *data_d, TN *node_list, int *id_list, int *max_node_num, int *qid_list,
-					int qnum, float r, int tree_h, int *data_info, int *empty_list, int *&qresult_count,
-					int *&qresult_count_prefix, int *&result_id, float *&result_dis, char *data_s, int *size_s,
-					float &time_search, FILE *&fcost)
+	int qnum, float r, int tree_h, int *data_info, int *empty_list, int *&qresult_count,
+	int *&qresult_count_prefix, int *&result_id, float *&result_dis, char *data_s, int *size_s,
+	float &time_search, FILE *&fcost)
 {
-	printf("Search...\n");
+printf("Search...\n");
 
-	// METRIC: Start timer for search (part 1: tree traversal)
-	auto s = std::chrono::high_resolution_clock::now();
-	CHECK(cudaMallocManaged((void **)&search_num, sizeof(int)));
-	CHECK(cudaMallocManaged((void **)&result_num, sizeof(int)));
-	CHECK(cudaMallocManaged((void **)&qresult_count, qnum_leaf * sizeof(int)));
-	CHECK(cudaMallocManaged((void **)&qresult_count_prefix, qnum_leaf * sizeof(int)));
-	CHECK(cudaMalloc((void **)&query_node_list, max_node_num[0] * qnum * sizeof(int)));
-	CHECK(cudaMalloc((void **)&qnode_idx, max_node_num[0] * qnum_leaf * sizeof(int)));
-	CHECK(cudaMalloc((void **)&qnode_count, qnum_leaf * sizeof(int)));
-	CHECK(cudaMalloc((void **)&qnode_count_prefix, qnum_leaf * sizeof(int)));
-	cur_level = 1;
-	start_idx = 1;
-	search_num[0] = qnum;
-	initQnode<<<(max_node_num[0] * qnum - 1) / THREAD_NUM + 1, THREAD_NUM>>>(query_node_list, qnum, max_node_num);
-	cudaDeviceSynchronize();
-	cudaError_t cudaStatus = cudaGetLastError();
-	if (cudaStatus != cudaSuccess)
-		fprintf(stderr, "initQnode error: %s\n", cudaGetErrorString(cudaStatus));
+// +++ VRAM METRIC: Initialize trackers +++
+long long total_allocated_vram = 0;
+size_t free_mem_baseline, total_mem_baseline;
+CHECK(cudaDeviceSynchronize()); // 确保干净的状态
+CHECK(cudaMemGetInfo(&free_mem_baseline, &total_mem_baseline));
+size_t baseline_used_mem = total_mem_baseline - free_mem_baseline;
+size_t peak_used_mem = baseline_used_mem;
+size_t current_used_mem = baseline_used_mem;
+printf("\n--- Search-V1 (Rnn) VRAM Stats (Start) ---\n");
+printf("Baseline Used VRAM (Before search): %lld bytes (%.2f MB)\n", (long long)baseline_used_mem, (double)baseline_used_mem / (1024 * 1024));
+// +++ End VRAM +++
 
-	while ((cur_level < tree_h))
-	{
-		int node_num = pow(TREE_ORDER, cur_level);
+// METRIC: Start timer for search (part 1: tree traversal)
+auto s = std::chrono::high_resolution_clock::now();
 
-		findNextRnn<<<qnum, THREAD_NUM>>>(query_node_list, start_idx, node_list, r, data_d, qid_list, node_num, max_node_num,
-										  data_info, empty_list, data_s, size_s);
-		cudaDeviceSynchronize();
-		cudaError_t cudaStatus = cudaGetLastError();
-		if (cudaStatus != cudaSuccess)
-			fprintf(stderr, "findNextRnn error: %s\n", cudaGetErrorString(cudaStatus));
+CHECK(cudaMallocManaged((void **)&search_num, sizeof(int)));
+total_allocated_vram += sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMallocManaged((void **)&result_num, sizeof(int)));
+total_allocated_vram += sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMallocManaged((void **)&qresult_count, qnum_leaf * sizeof(int)));
+total_allocated_vram += (long long)qnum_leaf * sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMallocManaged((void **)&qresult_count_prefix, qnum_leaf * sizeof(int)));
+total_allocated_vram += (long long)qnum_leaf * sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&query_node_list, max_node_num[0] * qnum * sizeof(int)));
+total_allocated_vram += (long long)max_node_num[0] * qnum * sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&qnode_idx, max_node_num[0] * qnum_leaf * sizeof(int)));
+total_allocated_vram += (long long)max_node_num[0] * qnum_leaf * sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&qnode_count, qnum_leaf * sizeof(int)));
+total_allocated_vram += (long long)qnum_leaf * sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&qnode_count_prefix, qnum_leaf * sizeof(int)));
+total_allocated_vram += (long long)qnum_leaf * sizeof(int); // +++ VRAM METRIC +++
 
-		updatePnodeFlag<<<qnum, THREAD_NUM>>>(query_node_list, start_idx, node_num, max_node_num, empty_list);
-		cudaDeviceSynchronize();
-		cudaStatus = cudaGetLastError();
-		if (cudaStatus != cudaSuccess)
-			fprintf(stderr, "updatePnodeFlag error: %s\n", cudaGetErrorString(cudaStatus));
+// +++ VRAM METRIC: Update peak after initial alloc block +++
+CHECK(cudaDeviceSynchronize());
+CHECK(cudaMemGetInfo(&free_mem_baseline, &total_mem_baseline)); // 使用临时变量
+current_used_mem = total_mem_baseline - free_mem_baseline;
+if (current_used_mem > peak_used_mem) peak_used_mem = current_used_mem;
+// +++ End VRAM +++
 
-		start_idx += pow(TREE_ORDER, cur_level);
-		cur_level++;
-	}
-	// METRIC: Stop timer for search (part 1)
-	auto e = std::chrono::high_resolution_clock::now();
-	std::chrono::duration<float> diff = e - s;
-	time_search += diff.count();
+cur_level = 1;
+start_idx = 1;
+search_num[0] = qnum;
+initQnode<<<(max_node_num[0] * qnum - 1) / THREAD_NUM + 1, THREAD_NUM>>>(query_node_list, qnum, max_node_num);
+cudaDeviceSynchronize();
+cudaError_t cudaStatus = cudaGetLastError();
+if (cudaStatus != cudaSuccess)
+fprintf(stderr, "initQnode error: %s\n", cudaGetErrorString(cudaStatus));
 
-	for (int i = 0; i < qnum; i = i + qnum_leaf)
-	{
-		// METRIC: Start timer for search (part 2: leaf processing batch)
-		auto s = std::chrono::high_resolution_clock::now();
-		int start_q = i;
-		qnum_leaf = min(qnum_leaf, qnum - start_q);
+while ((cur_level < tree_h))
+{
+int node_num = pow(TREE_ORDER, cur_level);
 
-		search_num[0] = thrust::reduce(thrust::device, query_node_list + start_q * max_node_num[0],
-									   query_node_list + start_q * max_node_num[0] + max_node_num[0] * qnum_leaf, 0);
-		// printf("search num: %d\n", search_num[0]);
+findNextRnn<<<qnum, THREAD_NUM>>>(query_node_list, start_idx, node_list, r, data_d, qid_list, node_num, max_node_num,
+						  data_info, empty_list, data_s, size_s);
+cudaDeviceSynchronize();
+cudaError_t cudaStatus = cudaGetLastError();
+if (cudaStatus != cudaSuccess)
+fprintf(stderr, "findNextRnn error: %s\n", cudaGetErrorString(cudaStatus));
 
-		CHECK(cudaMalloc((void **)&init_result_id, search_num[0] * MAX_SIZE * sizeof(int)));
-		CHECK(cudaMalloc((void **)&init_result_dis, search_num[0] * MAX_SIZE * sizeof(float)));
-		CHECK(cudaMalloc((void **)&qresult_idx, search_num[0] * MAX_SIZE * sizeof(int)));
-		CHECK(cudaMalloc((void **)&query_lnode, search_num[0] * sizeof(int)));
-		CHECK(cudaMalloc((void **)&query_qid, search_num[0] * sizeof(int)));
-		initRes<<<(search_num[0] * MAX_SIZE - 1) / THREAD_NUM + 1, THREAD_NUM>>>(qresult_idx, search_num[0] * MAX_SIZE);
-		cudaDeviceSynchronize();
-		cudaStatus = cudaGetLastError();
-		if (cudaStatus != cudaSuccess)
-			fprintf(stderr, "initRes error: %s\n", cudaGetErrorString(cudaStatus));
-		getQnodeCount<<<(qnum_leaf - 1) / THREAD_NUM + 1, THREAD_NUM>>>(qnum_leaf, query_node_list, max_node_num, qnode_count,
-																		start_q);
-		cudaDeviceSynchronize();
-		cudaStatus = cudaGetLastError();
-		if (cudaStatus != cudaSuccess)
-			fprintf(stderr, "getQnodeCount error: %s\n", cudaGetErrorString(cudaStatus));
-		thrust::exclusive_scan(thrust::device, qnode_count, qnode_count + qnum_leaf, qnode_count_prefix);
-		thrust::exclusive_scan(thrust::device, query_node_list + start_q * max_node_num[0],
-							   query_node_list + start_q * max_node_num[0] + max_node_num[0] * qnum_leaf, qnode_idx);
-		mergeLeafNode<<<(qnum_leaf * max_node_num[0] - 1) / THREAD_NUM + 1, THREAD_NUM>>>(query_node_list, qnode_idx, query_lnode,
-																						  max_node_num, qnum_leaf, query_qid, start_q);
-		cudaDeviceSynchronize();
-		cudaStatus = cudaGetLastError();
-		if (cudaStatus != cudaSuccess)
-			fprintf(stderr, "mergeLeafNode error: %s\n", cudaGetErrorString(cudaStatus));
+updatePnodeFlag<<<qnum, THREAD_NUM>>>(query_node_list, start_idx, node_num, max_node_num, empty_list);
+cudaDeviceSynchronize();
+cudaStatus = cudaGetLastError();
+if (cudaStatus != cudaSuccess)
+fprintf(stderr, "updatePnodeFlag error: %s\n", cudaGetErrorString(cudaStatus));
 
-		leafProcessRnn<<<search_num[0], THREAD_NUM>>>(query_lnode, node_list, id_list, query_qid, data_d, qid_list,
-													  init_result_id, init_result_dis, data_info, r, qresult_idx, search_num, data_s, size_s);
-		cudaDeviceSynchronize();
-		cudaStatus = cudaGetLastError();
-		if (cudaStatus != cudaSuccess)
-			fprintf(stderr, "leafProcess error: %s\n", cudaGetErrorString(cudaStatus));
+start_idx += pow(TREE_ORDER, cur_level);
+cur_level++;
+}
+// METRIC: Stop timer for search (part 1)
+auto e = std::chrono::high_resolution_clock::now();
+std::chrono::duration<float> diff = e - s;
+time_search += diff.count();
 
-		result_num[0] = thrust::reduce(thrust::device, qresult_idx, qresult_idx + (search_num[0] * MAX_SIZE), 0);
-		printf("result num: %d\n", result_num[0]);
-		CHECK(cudaMallocManaged((void **)&result_id, result_num[0] * sizeof(int)));
-		CHECK(cudaMallocManaged((void **)&result_dis, result_num[0] * sizeof(float)));
-		getQresultCount<<<(qnum_leaf - 1) / THREAD_NUM + 1, THREAD_NUM>>>(qnum_leaf, qnode_count, qnode_count_prefix,
-																		  qresult_count, qresult_idx);
-		cudaDeviceSynchronize();
-		thrust::exclusive_scan(thrust::device, qresult_count, qresult_count + qnum_leaf, qresult_count_prefix);
-		thrust::inclusive_scan(thrust::device, qresult_idx, qresult_idx + search_num[0] * MAX_SIZE, qresult_idx);
-		mergeResultRnn<<<(search_num[0] * MAX_SIZE - 1) / THREAD_NUM + 1, THREAD_NUM>>>(qresult_idx, init_result_id,
-																						init_result_dis, result_id, result_dis, search_num);
-		cudaDeviceSynchronize();
-		// METRIC: Stop timer for search (part 2)
-		auto e = std::chrono::high_resolution_clock::now();
-		std::chrono::duration<float> diff = e - s;
-		time_search += diff.count();
+for (int i = 0; i < qnum; i = i + qnum_leaf)
+{
+// METRIC: Start timer for search (part 2: leaf processing batch)
+auto s = std::chrono::high_resolution_clock::now();
+int start_q = i;
+qnum_leaf = min(qnum_leaf, qnum - start_q);
 
-		for (int j = 0; j < qnum_leaf; j++)
-		{
-			fprintf(fcost, "%d ", qresult_count[j]);
-			fflush(fcost);
-		}
+search_num[0] = thrust::reduce(thrust::device, query_node_list + start_q * max_node_num[0],
+					   query_node_list + start_q * max_node_num[0] + max_node_num[0] * qnum_leaf, 0);
 
-		// METRIC: Start timer for search (part 3: cleanup batch)
-		s = std::chrono::high_resolution_clock::now();
-		cudaFree(init_result_id);
-		cudaFree(init_result_dis);
-		cudaFree(qresult_idx);
-		cudaFree(query_lnode);
-		cudaFree(query_qid);
-		cudaFree(result_id);
-		cudaFree(result_dis);
-		e = std::chrono::high_resolution_clock::now();
-		diff = e - s;
-		time_search += diff.count();
-		// METRIC: End timer for search (part 3)
-	}
+// +++ VRAM METRIC: Update peak after thrust::reduce +++
+CHECK(cudaDeviceSynchronize());
+CHECK(cudaMemGetInfo(&free_mem_baseline, &total_mem_baseline));
+current_used_mem = total_mem_baseline - free_mem_baseline;
+if (current_used_mem > peak_used_mem) peak_used_mem = current_used_mem;
+// +++ End VRAM +++
 
-	// METRIC: Start timer for search (part 4: final cleanup)
-	s = std::chrono::high_resolution_clock::now();
-	cudaFree(query_node_list);
-	cudaFree(search_num);
-	cudaFree(result_num);
-	cudaFree(qnode_count);
-	cudaFree(qnode_count_prefix);
-	cudaFree(qnode_idx);
-	cudaFree(qresult_count);
-	cudaFree(qresult_count_prefix);
-	e = std::chrono::high_resolution_clock::now();
-	diff = e - s;
-	time_search += diff.count();
-	// METRIC: End timer for search (part 4)
+// printf("search num: %d\n", search_num[0]);
+
+CHECK(cudaMalloc((void **)&init_result_id, search_num[0] * MAX_SIZE * sizeof(int)));
+total_allocated_vram += (long long)search_num[0] * MAX_SIZE * sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&init_result_dis, search_num[0] * MAX_SIZE * sizeof(float)));
+total_allocated_vram += (long long)search_num[0] * MAX_SIZE * sizeof(float); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&qresult_idx, search_num[0] * MAX_SIZE * sizeof(int)));
+total_allocated_vram += (long long)search_num[0] * MAX_SIZE * sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&query_lnode, search_num[0] * sizeof(int)));
+total_allocated_vram += (long long)search_num[0] * sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&query_qid, search_num[0] * sizeof(int)));
+total_allocated_vram += (long long)search_num[0] * sizeof(int); // +++ VRAM METRIC +++
+
+// +++ VRAM METRIC: Update peak after batch alloc block +++
+CHECK(cudaDeviceSynchronize());
+CHECK(cudaMemGetInfo(&free_mem_baseline, &total_mem_baseline));
+current_used_mem = total_mem_baseline - free_mem_baseline;
+if (current_used_mem > peak_used_mem) peak_used_mem = current_used_mem;
+// +++ End VRAM +++
+
+initRes<<<(search_num[0] * MAX_SIZE - 1) / THREAD_NUM + 1, THREAD_NUM>>>(qresult_idx, search_num[0] * MAX_SIZE);
+cudaDeviceSynchronize();
+cudaStatus = cudaGetLastError();
+if (cudaStatus != cudaSuccess)
+fprintf(stderr, "initRes error: %s\n", cudaGetErrorString(cudaStatus));
+getQnodeCount<<<(qnum_leaf - 1) / THREAD_NUM + 1, THREAD_NUM>>>(qnum_leaf, query_node_list, max_node_num, qnode_count,
+														start_q);
+cudaDeviceSynchronize();
+cudaStatus = cudaGetLastError();
+if (cudaStatus != cudaSuccess)
+fprintf(stderr, "getQnodeCount error: %s\n", cudaGetErrorString(cudaStatus));
+thrust::exclusive_scan(thrust::device, qnode_count, qnode_count + qnum_leaf, qnode_count_prefix);
+thrust::exclusive_scan(thrust::device, query_node_list + start_q * max_node_num[0],
+			   query_node_list + start_q * max_node_num[0] + max_node_num[0] * qnum_leaf, qnode_idx);
+
+// +++ VRAM METRIC: Update peak after thrust::exclusive_scan +++
+CHECK(cudaDeviceSynchronize());
+CHECK(cudaMemGetInfo(&free_mem_baseline, &total_mem_baseline));
+current_used_mem = total_mem_baseline - free_mem_baseline;
+if (current_used_mem > peak_used_mem) peak_used_mem = current_used_mem;
+// +++ End VRAM +++
+
+mergeLeafNode<<<(qnum_leaf * max_node_num[0] - 1) / THREAD_NUM + 1, THREAD_NUM>>>(query_node_list, qnode_idx, query_lnode,
+																		  max_node_num, qnum_leaf, query_qid, start_q);
+cudaDeviceSynchronize();
+cudaStatus = cudaGetLastError();
+if (cudaStatus != cudaSuccess)
+fprintf(stderr, "mergeLeafNode error: %s\n", cudaGetErrorString(cudaStatus));
+
+leafProcessRnn<<<search_num[0], THREAD_NUM>>>(query_lnode, node_list, id_list, query_qid, data_d, qid_list,
+									  init_result_id, init_result_dis, data_info, r, qresult_idx, search_num, data_s, size_s);
+cudaDeviceSynchronize();
+cudaStatus = cudaGetLastError();
+if (cudaStatus != cudaSuccess)
+fprintf(stderr, "leafProcess error: %s\n", cudaGetErrorString(cudaStatus));
+
+result_num[0] = thrust::reduce(thrust::device, qresult_idx, qresult_idx + (search_num[0] * MAX_SIZE), 0);
+// +++ VRAM METRIC: Update peak after thrust::reduce +++
+CHECK(cudaDeviceSynchronize());
+CHECK(cudaMemGetInfo(&free_mem_baseline, &total_mem_baseline));
+current_used_mem = total_mem_baseline - free_mem_baseline;
+if (current_used_mem > peak_used_mem) peak_used_mem = current_used_mem;
+// +++ End VRAM +++
+
+printf("result num: %d\n", result_num[0]);
+CHECK(cudaMallocManaged((void **)&result_id, result_num[0] * sizeof(int)));
+total_allocated_vram += (long long)result_num[0] * sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMallocManaged((void **)&result_dis, result_num[0] * sizeof(float)));
+total_allocated_vram += (long long)result_num[0] * sizeof(float); // +++ VRAM METRIC +++
+
+// +++ VRAM METRIC: Update peak after result alloc +++
+CHECK(cudaDeviceSynchronize());
+CHECK(cudaMemGetInfo(&free_mem_baseline, &total_mem_baseline));
+current_used_mem = total_mem_baseline - free_mem_baseline;
+if (current_used_mem > peak_used_mem) peak_used_mem = current_used_mem;
+// +++ End VRAM +++
+
+
+getQresultCount<<<(qnum_leaf - 1) / THREAD_NUM + 1, THREAD_NUM>>>(qnum_leaf, qnode_count, qnode_count_prefix,
+														  qresult_count, qresult_idx);
+cudaDeviceSynchronize();
+thrust::exclusive_scan(thrust::device, qresult_count, qresult_count + qnum_leaf, qresult_count_prefix);
+thrust::inclusive_scan(thrust::device, qresult_idx, qresult_idx + search_num[0] * MAX_SIZE, qresult_idx);
+
+// +++ VRAM METRIC: Update peak after thrust scans +++
+CHECK(cudaDeviceSynchronize());
+CHECK(cudaMemGetInfo(&free_mem_baseline, &total_mem_baseline));
+current_used_mem = total_mem_baseline - free_mem_baseline;
+if (current_used_mem > peak_used_mem) peak_used_mem = current_used_mem;
+// +++ End VRAM +++
+
+mergeResultRnn<<<(search_num[0] * MAX_SIZE - 1) / THREAD_NUM + 1, THREAD_NUM>>>(qresult_idx, init_result_id,
+																		init_result_dis, result_id, result_dis, search_num);
+cudaDeviceSynchronize();
+// METRIC: Stop timer for search (part 2)
+auto e = std::chrono::high_resolution_clock::now();
+std::chrono::duration<float> diff = e - s;
+time_search += diff.count();
+
+for (int j = 0; j < qnum_leaf; j++)
+{
+fprintf(fcost, "%d ", qresult_count[j]);
+fflush(fcost);
+}
+
+// METRIC: Start timer for search (part 3: cleanup batch)
+s = std::chrono::high_resolution_clock::now();
+cudaFree(init_result_id);
+cudaFree(init_result_dis);
+cudaFree(qresult_idx);
+cudaFree(query_lnode);
+cudaFree(query_qid);
+cudaFree(result_id);
+cudaFree(result_dis);
+e = std::chrono::high_resolution_clock::now();
+diff = e - s;
+time_search += diff.count();
+// METRIC: End timer for search (part 3)
+}
+
+// +++ VRAM METRIC: Final peak check before final cleanup +++
+CHECK(cudaDeviceSynchronize());
+CHECK(cudaMemGetInfo(&free_mem_baseline, &total_mem_baseline));
+current_used_mem = total_mem_baseline - free_mem_baseline;
+if (current_used_mem > peak_used_mem) peak_used_mem = current_used_mem;
+
+printf("\n--- Peak VRAM Usage Report (Rnn V1) ---\n");
+printf("Total VRAM Requested (Sum of cudaMallocs): %lld bytes (%.2f MB)\n", total_allocated_vram, (double)total_allocated_vram / (1024 * 1024));
+printf("Baseline Used VRAM (Before function):     %lld bytes (%.2f MB)\n", (long long)baseline_used_mem, (double)baseline_used_mem / (1024 * 1024));
+printf("Peak Used VRAM (During function):         %lld bytes (%.2f MB)\n", (long long)peak_used_mem, (double)peak_used_mem / (1024 * 1024));
+printf("Peak VRAM Usage (By this function):       %lld bytes (%.2f MB)\n", (long long)(peak_used_mem - baseline_used_mem), (double)(peak_used_mem - baseline_used_mem) / (1024 * 1024));
+printf("------------------------------------------\n");
+// +++ End VRAM Report +++
+
+// METRIC: Start timer for search (part 4: final cleanup)
+s = std::chrono::high_resolution_clock::now();
+cudaFree(query_node_list);
+cudaFree(search_num);
+cudaFree(result_num);
+cudaFree(qnode_count);
+cudaFree(qnode_count_prefix);
+cudaFree(qnode_idx);
+cudaFree(qresult_count);
+cudaFree(qresult_count_prefix);
+e = std::chrono::high_resolution_clock::now();
+diff = e - s;
+time_search += diff.count();
+// METRIC: End timer for search (part 4)
 }
 
 // knn query
 void searchIndexKnn(short *data_d, TN *node_list, int *id_list, int *max_node_num, int *qid_list,
-					int qnum, int k, int tree_h, int *data_info, int *empty_list, int *&result_id, float *&result_dis,
-					int *&qresult_count, int *&qresult_count_prefix, char *data_s, int *size_s, float &time_search, FILE *fcost)
+	int qnum, int k, int tree_h, int *data_info, int *empty_list, int *&result_id, float *&result_dis,
+	int *&qresult_count, int *&qresult_count_prefix, char *data_s, int *size_s, float &time_search, FILE *fcost)
 {
-	printf("Search...\n");
+printf("Search...\n");
 
-	// METRIC: Start timer for search (part 1: tree traversal)
-	auto s = std::chrono::high_resolution_clock::now();
-	max_pnum_level = pow(TREE_ORDER, tree_h - 2);
-	CHECK(cudaMallocManaged((void **)&search_num, sizeof(int)));
-	CHECK(cudaMallocManaged((void **)&result_num, sizeof(int)));
-	CHECK(cudaMallocManaged((void **)&result_id, k * qnum_leaf * sizeof(int)));
-	CHECK(cudaMallocManaged((void **)&result_dis, k * qnum_leaf * sizeof(float)));
-	CHECK(cudaMalloc((void **)&qresult_count, qnum_leaf * sizeof(int)));
-	CHECK(cudaMalloc((void **)&qresult_count_prefix, qnum_leaf * sizeof(int)));
-	CHECK(cudaMalloc((void **)&query_node_list, max_node_num[0] * qnum * sizeof(int)));
-	CHECK(cudaMalloc((void **)&qnode_idx, max_node_num[0] * qnum_leaf * sizeof(int)));
-	CHECK(cudaMalloc((void **)&qnode_count, qnum_leaf * sizeof(int)));
-	CHECK(cudaMalloc((void **)&qnode_count_prefix, qnum_leaf * sizeof(int)));
-	CHECK(cudaMalloc((void **)&qp_dis, max_pnum_level * qnum * sizeof(float)));
-	CHECK(cudaMalloc((void **)&qp_id, max_pnum_level * qnum * sizeof(int)));
-	CHECK(cudaMalloc((void **)&qp_dis_code, max_pnum_level * qnum * sizeof(double)));
-	CHECK(cudaMalloc((void **)&dis_k, qnum * sizeof(float)));
-	cur_level = 1;
-	start_idx = 1;
-	search_num[0] = qnum;
-	disk_update = 0;
-	initQnode<<<(max_node_num[0] * qnum - 1) / THREAD_NUM + 1, THREAD_NUM>>>(query_node_list, qnum, max_node_num);
-	cudaDeviceSynchronize();
-	initDisk<<<(qnum - 1) / THREAD_NUM + 1, THREAD_NUM>>>(dis_k, qnum);
-	cudaDeviceSynchronize();
+// +++ VRAM METRIC: Initialize trackers +++
+long long total_allocated_vram = 0;
+size_t free_mem_baseline, total_mem_baseline;
+CHECK(cudaDeviceSynchronize()); // 确保干净的状态
+CHECK(cudaMemGetInfo(&free_mem_baseline, &total_mem_baseline));
+size_t baseline_used_mem = total_mem_baseline - free_mem_baseline;
+size_t peak_used_mem = baseline_used_mem;
+size_t current_used_mem = baseline_used_mem;
+printf("\n--- Search-V1 (kNN) VRAM Stats (Start) ---\n");
+printf("Baseline Used VRAM (Before search): %lld bytes (%.2f MB)\n", (long long)baseline_used_mem, (double)baseline_used_mem / (1024 * 1024));
+// +++ End VRAM +++
 
-	while ((cur_level < tree_h))
-	{
-		int node_num = pow(TREE_ORDER, cur_level);
-		pnum_level = node_num - thrust::reduce(thrust::device, empty_list + start_idx, empty_list + start_idx + node_num, 0);
-		pnum_level = pnum_level / TREE_ORDER;
-		printf("pnum level: %d\n", pnum_level);
-		pnum_level_total = node_num / TREE_ORDER;
-		printf("pnum level total: %d\n", pnum_level_total);
+// METRIC: Start timer for search (part 1: tree traversal)
+auto s = std::chrono::high_resolution_clock::now();
+max_pnum_level = pow(TREE_ORDER, tree_h - 2);
 
-		if (disk_update == 0 && pnum_level < k)
-		{
-			updateCnodeFlag<<<qnum, THREAD_NUM>>>(query_node_list, start_idx, node_num, max_node_num, empty_list);
-			cudaDeviceSynchronize();
-		}
-		else
-		{
-			disk_update = 1;
+CHECK(cudaMallocManaged((void **)&search_num, sizeof(int)));
+total_allocated_vram += sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMallocManaged((void **)&result_num, sizeof(int)));
+total_allocated_vram += sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMallocManaged((void **)&result_id, k * qnum_leaf * sizeof(int)));
+total_allocated_vram += (long long)k * qnum_leaf * sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMallocManaged((void **)&result_dis, k * qnum_leaf * sizeof(float)));
+total_allocated_vram += (long long)k * qnum_leaf * sizeof(float); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&qresult_count, qnum_leaf * sizeof(int)));
+total_allocated_vram += (long long)qnum_leaf * sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&qresult_count_prefix, qnum_leaf * sizeof(int)));
+total_allocated_vram += (long long)qnum_leaf * sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&query_node_list, max_node_num[0] * qnum * sizeof(int)));
+total_allocated_vram += (long long)max_node_num[0] * qnum * sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&qnode_idx, max_node_num[0] * qnum_leaf * sizeof(int)));
+total_allocated_vram += (long long)max_node_num[0] * qnum_leaf * sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&qnode_count, qnum_leaf * sizeof(int)));
+total_allocated_vram += (long long)qnum_leaf * sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&qnode_count_prefix, qnum_leaf * sizeof(int)));
+total_allocated_vram += (long long)qnum_leaf * sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&qp_dis, max_pnum_level * qnum * sizeof(float)));
+total_allocated_vram += (long long)max_pnum_level * qnum * sizeof(float); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&qp_id, max_pnum_level * qnum * sizeof(int)));
+total_allocated_vram += (long long)max_pnum_level * qnum * sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&qp_dis_code, max_pnum_level * qnum * sizeof(double)));
+total_allocated_vram += (long long)max_pnum_level * qnum * sizeof(double); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&dis_k, qnum * sizeof(float)));
+total_allocated_vram += (long long)qnum * sizeof(float); // +++ VRAM METRIC +++
 
-			if (pnum_level >= k)
-			{
-				getQpDis<<<qnum, THREAD_NUM>>>(start_idx, node_list, data_d, qid_list, data_info, empty_list,
-											   qp_id, qp_dis, qp_dis_code, pnum_level_total, data_s, size_s);
-				cudaDeviceSynchronize();
+// +++ VRAM METRIC: Update peak after initial alloc block +++
+CHECK(cudaDeviceSynchronize());
+CHECK(cudaMemGetInfo(&free_mem_baseline, &total_mem_baseline)); // 使用临时变量
+current_used_mem = total_mem_baseline - free_mem_baseline;
+if (current_used_mem > peak_used_mem) peak_used_mem = current_used_mem;
+// +++ End VRAM +++
 
-				thrust::sort_by_key(thrust::device, qp_dis_code, qp_dis_code + pnum_level_total * qnum, qp_id);
+cur_level = 1;
+start_idx = 1;
+search_num[0] = qnum;
+disk_update = 0;
+initQnode<<<(max_node_num[0] * qnum - 1) / THREAD_NUM + 1, THREAD_NUM>>>(query_node_list, qnum, max_node_num);
+cudaDeviceSynchronize();
+initDisk<<<(qnum - 1) / THREAD_NUM + 1, THREAD_NUM>>>(dis_k, qnum);
+cudaDeviceSynchronize();
 
-				updateDisk<<<(qnum - 1) / THREAD_NUM + 1, THREAD_NUM>>>(k, qp_id, qp_dis, dis_k, qnum, pnum_level_total);
-				cudaDeviceSynchronize();
-			}
+while ((cur_level < tree_h))
+{
+int node_num = pow(TREE_ORDER, cur_level);
+pnum_level = node_num - thrust::reduce(thrust::device, empty_list + start_idx, empty_list + start_idx + node_num, 0);
 
-			findNextKnn<<<qnum, THREAD_NUM>>>(query_node_list, start_idx, node_list, dis_k, node_num, max_node_num,
-											  empty_list, qp_dis, pnum_level_total, qid_list);
-			cudaDeviceSynchronize();
-			cudaError_t cudaStatus = cudaGetLastError();
-			if (cudaStatus != cudaSuccess)
-				fprintf(stderr, "findNextKnn error: %s\n", cudaGetErrorString(cudaStatus));
-		}
-		updatePnodeFlag<<<qnum, THREAD_NUM>>>(query_node_list, start_idx, node_num, max_node_num, empty_list);
-		cudaDeviceSynchronize();
+// +++ VRAM METRIC: Update peak after thrust::reduce +++
+CHECK(cudaDeviceSynchronize());
+CHECK(cudaMemGetInfo(&free_mem_baseline, &total_mem_baseline));
+current_used_mem = total_mem_baseline - free_mem_baseline;
+if (current_used_mem > peak_used_mem) peak_used_mem = current_used_mem;
+// +++ End VRAM +++
 
-		start_idx += pow(TREE_ORDER, cur_level);
-		cur_level++;
-	}
-	// METRIC: Stop timer for search (part 1)
-	auto e = std::chrono::high_resolution_clock::now();
-	std::chrono::duration<float> diff = e - s;
-	time_search += diff.count();
+pnum_level = pnum_level / TREE_ORDER;
+printf("pnum level: %d\n", pnum_level);
+pnum_level_total = node_num / TREE_ORDER;
+printf("pnum level total: %d\n", pnum_level_total);
 
-	for (int i = 0; i < qnum; i = i + qnum_leaf)
-	{
-		// METRIC: Start timer for search (part 2: leaf processing batch)
-		auto s = std::chrono::high_resolution_clock::now();
-		int start_q = i;
-		qnum_leaf = min(qnum_leaf, qnum - start_q);
+if (disk_update == 0 && pnum_level < k)
+{
+updateCnodeFlag<<<qnum, THREAD_NUM>>>(query_node_list, start_idx, node_num, max_node_num, empty_list);
+cudaDeviceSynchronize();
+}
+else
+{
+disk_update = 1;
 
-		search_num[0] = thrust::reduce(thrust::device, query_node_list + start_q * max_node_num[0],
-									   query_node_list + start_q * max_node_num[0] + max_node_num[0] * qnum_leaf, 0);
-		// printf("search num: %d\n", search_num[0]);
+if (pnum_level >= k)
+{
+getQpDis<<<qnum, THREAD_NUM>>>(start_idx, node_list, data_d, qid_list, data_info, empty_list,
+							   qp_id, qp_dis, qp_dis_code, pnum_level_total, data_s, size_s);
+cudaDeviceSynchronize();
 
-		CHECK(cudaMalloc((void **)&init_result_id, search_num[0] * MAX_SIZE * sizeof(int)));
-		CHECK(cudaMalloc((void **)&init_result_dis, search_num[0] * MAX_SIZE * sizeof(float)));
-		CHECK(cudaMalloc((void **)&qresult_idx, search_num[0] * MAX_SIZE * sizeof(int)));
-		CHECK(cudaMalloc((void **)&query_lnode, search_num[0] * sizeof(int)));
-		CHECK(cudaMalloc((void **)&query_qid, search_num[0] * sizeof(int)));
-		initRes<<<(search_num[0] * MAX_SIZE - 1) / THREAD_NUM + 1, THREAD_NUM>>>(qresult_idx, search_num[0] * MAX_SIZE);
-		cudaDeviceSynchronize();
-		cudaError_t cudaStatus = cudaGetLastError();
-		if (cudaStatus != cudaSuccess)
-			fprintf(stderr, "initRes error: %s\n", cudaGetErrorString(cudaStatus));
-		getQnodeCount<<<(qnum_leaf - 1) / THREAD_NUM + 1, THREAD_NUM>>>(qnum_leaf, query_node_list, max_node_num, qnode_count,
-																		start_q);
-		cudaDeviceSynchronize();
-		cudaStatus = cudaGetLastError();
-		if (cudaStatus != cudaSuccess)
-			fprintf(stderr, "getQnodeCount error: %s\n", cudaGetErrorString(cudaStatus));
-		thrust::exclusive_scan(thrust::device, qnode_count, qnode_count + qnum_leaf, qnode_count_prefix);
-		thrust::exclusive_scan(thrust::device, query_node_list + start_q * max_node_num[0],
-							   query_node_list + start_q * max_node_num[0] + max_node_num[0] * qnum_leaf, qnode_idx);
-		mergeLeafNode<<<(qnum_leaf * max_node_num[0] - 1) / THREAD_NUM + 1, THREAD_NUM>>>(query_node_list, qnode_idx, query_lnode,
-																						  max_node_num, qnum_leaf, query_qid, start_q);
-		cudaDeviceSynchronize();
-		cudaStatus = cudaGetLastError();
-		if (cudaStatus != cudaSuccess)
-			fprintf(stderr, "mergeLeafNode error: %s\n", cudaGetErrorString(cudaStatus));
+thrust::sort_by_key(thrust::device, qp_dis_code, qp_dis_code + pnum_level_total * qnum, qp_id);
+// +++ VRAM METRIC: Update peak after thrust::sort_by_key +++
+CHECK(cudaDeviceSynchronize());
+CHECK(cudaMemGetInfo(&free_mem_baseline, &total_mem_baseline));
+current_used_mem = total_mem_baseline - free_mem_baseline;
+if (current_used_mem > peak_used_mem) peak_used_mem = current_used_mem;
+// +++ End VRAM +++
 
-		leafProcessKnn<<<search_num[0], THREAD_NUM>>>(query_lnode, node_list, id_list, query_qid, data_d, qid_list,
-													  init_result_id, init_result_dis, data_info, dis_k, qresult_idx, search_num, data_s, size_s);
-		cudaDeviceSynchronize();
-		cudaStatus = cudaGetLastError();
-		if (cudaStatus != cudaSuccess)
-			fprintf(stderr, "leafProcess error: %s\n", cudaGetErrorString(cudaStatus));
 
-		result_num[0] = thrust::reduce(thrust::device, qresult_idx, qresult_idx + (search_num[0] * MAX_SIZE), 0);
-		// printf("result num: %d\n", result_num[0]);
-		CHECK(cudaMalloc((void **)&result_id_total, result_num[0] * sizeof(int)));
-		CHECK(cudaMalloc((void **)&result_id_idx, result_num[0] * sizeof(int)));
-		CHECK(cudaMalloc((void **)&result_dis_total, result_num[0] * sizeof(float)));
-		CHECK(cudaMalloc((void **)&result_dis_code, result_num[0] * sizeof(double)));
-		getQresultCount<<<(qnum_leaf - 1) / THREAD_NUM + 1, THREAD_NUM>>>(qnum_leaf, qnode_count, qnode_count_prefix,
-																		  qresult_count, qresult_idx);
-		cudaDeviceSynchronize();
-		thrust::exclusive_scan(thrust::device, qresult_count, qresult_count + qnum_leaf, qresult_count_prefix);
-		thrust::inclusive_scan(thrust::device, qresult_idx, qresult_idx + search_num[0] * MAX_SIZE, qresult_idx);
-		mergeResultKnn<<<(search_num[0] * MAX_SIZE - 1) / THREAD_NUM + 1, THREAD_NUM>>>(qresult_idx,
-																						init_result_id, init_result_dis, search_num, result_id_total, result_dis_total, result_dis_code,
-																						query_qid, result_id_idx);
-		cudaDeviceSynchronize();
-		cudaStatus = cudaGetLastError();
-		if (cudaStatus != cudaSuccess)
-			fprintf(stderr, "mergeResultKnn error: %s\n", cudaGetErrorString(cudaStatus));
+updateDisk<<<(qnum - 1) / THREAD_NUM + 1, THREAD_NUM>>>(k, qp_id, qp_dis, dis_k, qnum, pnum_level_total);
+cudaDeviceSynchronize();
+}
 
-		int rnum = result_num[0];
-		thrust::sort_by_key(thrust::device, result_dis_code, result_dis_code + rnum, result_id_idx);
-		getKnnResult<<<qnum_leaf, THREAD_NUM>>>(result_id_total, result_dis_total, result_id_idx,
-												result_id, result_dis, qresult_count, qresult_count_prefix, k);
-		cudaDeviceSynchronize();
-		cudaStatus = cudaGetLastError();
-		if (cudaStatus != cudaSuccess)
-			fprintf(stderr, "getKnnResult error: %s\n", cudaGetErrorString(cudaStatus));
-		
-		// METRIC: Stop timer for search (part 2)
-		auto e = std::chrono::high_resolution_clock::now();
-		std::chrono::duration<float> diff = e - s;
-		time_search += diff.count();
+findNextKnn<<<qnum, THREAD_NUM>>>(query_node_list, start_idx, node_list, dis_k, node_num, max_node_num,
+							  empty_list, qp_dis, pnum_level_total, qid_list);
+cudaDeviceSynchronize();
+cudaError_t cudaStatus = cudaGetLastError();
+if (cudaStatus != cudaSuccess)
+fprintf(stderr, "findNextKnn error: %s\n", cudaGetErrorString(cudaStatus));
+}
+updatePnodeFlag<<<qnum, THREAD_NUM>>>(query_node_list, start_idx, node_num, max_node_num, empty_list);
+cudaDeviceSynchronize();
 
-		for (int j = 0; j < qnum_leaf; j++)
-		{
-			fprintf(fcost, "%f ", result_dis[j * k + k - 1]);
-			fflush(fcost);
-		}
+start_idx += pow(TREE_ORDER, cur_level);
+cur_level++;
+}
+// METRIC: Stop timer for search (part 1)
+auto e = std::chrono::high_resolution_clock::now();
+std::chrono::duration<float> diff = e - s;
+time_search += diff.count();
 
-		// METRIC: Start timer for search (part 3: cleanup batch)
-		s = std::chrono::high_resolution_clock::now();
-		cudaFree(init_result_id);
-		cudaFree(init_result_dis);
-		cudaFree(qresult_idx);
-		cudaFree(query_lnode);
-		cudaFree(query_qid);
-		cudaFree(result_id_total);
-		cudaFree(result_dis_total);
-		cudaFree(result_dis_code);
-		cudaFree(result_id_idx);
-		e = std::chrono::high_resolution_clock::now();
-		diff = e - s;
-		time_search += diff.count();
-		// METRIC: End timer for search (part 3)
-	}
+for (int i = 0; i < qnum; i = i + qnum_leaf)
+{
+// METRIC: Start timer for search (part 2: leaf processing batch)
+auto s = std::chrono::high_resolution_clock::now();
+int start_q = i;
+qnum_leaf = min(qnum_leaf, qnum - start_q);
 
-	// METRIC: Start timer for search (part 4: final cleanup)
-	s = std::chrono::high_resolution_clock::now();
-	cudaFree(query_node_list);
-	cudaFree(search_num);
-	cudaFree(result_num);
-	cudaFree(qnode_count);
-	cudaFree(qnode_count_prefix);
-	cudaFree(qnode_idx);
-	cudaFree(qp_dis);
-	cudaFree(qp_id);
-	cudaFree(qp_dis_code);
-	cudaFree(dis_k);
-	cudaFree(qresult_count);
-	cudaFree(qresult_count_prefix);
-	cudaFree(result_id);
-	cudaFree(result_dis);
-	e = std::chrono::high_resolution_clock::now();
-	diff = e - s;
-	time_search += diff.count();
-	// METRIC: End timer for search (part 4)
+search_num[0] = thrust::reduce(thrust::device, query_node_list + start_q * max_node_num[0],
+					   query_node_list + start_q * max_node_num[0] + max_node_num[0] * qnum_leaf, 0);
+// +++ VRAM METRIC: Update peak after thrust::reduce +++
+CHECK(cudaDeviceSynchronize());
+CHECK(cudaMemGetInfo(&free_mem_baseline, &total_mem_baseline));
+current_used_mem = total_mem_baseline - free_mem_baseline;
+if (current_used_mem > peak_used_mem) peak_used_mem = current_used_mem;
+// +++ End VRAM +++
+
+// printf("search num: %d\n", search_num[0]);
+
+CHECK(cudaMalloc((void **)&init_result_id, search_num[0] * MAX_SIZE * sizeof(int)));
+total_allocated_vram += (long long)search_num[0] * MAX_SIZE * sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&init_result_dis, search_num[0] * MAX_SIZE * sizeof(float)));
+total_allocated_vram += (long long)search_num[0] * MAX_SIZE * sizeof(float); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&qresult_idx, search_num[0] * MAX_SIZE * sizeof(int)));
+total_allocated_vram += (long long)search_num[0] * MAX_SIZE * sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&query_lnode, search_num[0] * sizeof(int)));
+total_allocated_vram += (long long)search_num[0] * sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&query_qid, search_num[0] * sizeof(int)));
+total_allocated_vram += (long long)search_num[0] * sizeof(int); // +++ VRAM METRIC +++
+
+// +++ VRAM METRIC: Update peak after batch alloc block +++
+CHECK(cudaDeviceSynchronize());
+CHECK(cudaMemGetInfo(&free_mem_baseline, &total_mem_baseline));
+current_used_mem = total_mem_baseline - free_mem_baseline;
+if (current_used_mem > peak_used_mem) peak_used_mem = current_used_mem;
+// +++ End VRAM +++
+
+initRes<<<(search_num[0] * MAX_SIZE - 1) / THREAD_NUM + 1, THREAD_NUM>>>(qresult_idx, search_num[0] * MAX_SIZE);
+cudaDeviceSynchronize();
+cudaError_t cudaStatus = cudaGetLastError();
+if (cudaStatus != cudaSuccess)
+fprintf(stderr, "initRes error: %s\n", cudaGetErrorString(cudaStatus));
+getQnodeCount<<<(qnum_leaf - 1) / THREAD_NUM + 1, THREAD_NUM>>>(qnum_leaf, query_node_list, max_node_num, qnode_count,
+														start_q);
+cudaDeviceSynchronize();
+cudaStatus = cudaGetLastError();
+if (cudaStatus != cudaSuccess)
+fprintf(stderr, "getQnodeCount error: %s\n", cudaGetErrorString(cudaStatus));
+thrust::exclusive_scan(thrust::device, qnode_count, qnode_count + qnum_leaf, qnode_count_prefix);
+thrust::exclusive_scan(thrust::device, query_node_list + start_q * max_node_num[0],
+			   query_node_list + start_q * max_node_num[0] + max_node_num[0] * qnum_leaf, qnode_idx);
+// +++ VRAM METRIC: Update peak after thrust scans +++
+CHECK(cudaDeviceSynchronize());
+CHECK(cudaMemGetInfo(&free_mem_baseline, &total_mem_baseline));
+current_used_mem = total_mem_baseline - free_mem_baseline;
+if (current_used_mem > peak_used_mem) peak_used_mem = current_used_mem;
+// +++ End VRAM +++
+
+mergeLeafNode<<<(qnum_leaf * max_node_num[0] - 1) / THREAD_NUM + 1, THREAD_NUM>>>(query_node_list, qnode_idx, query_lnode,
+																		  max_node_num, qnum_leaf, query_qid, start_q);
+cudaDeviceSynchronize();
+cudaStatus = cudaGetLastError();
+if (cudaStatus != cudaSuccess)
+fprintf(stderr, "mergeLeafNode error: %s\n", cudaGetErrorString(cudaStatus));
+
+leafProcessKnn<<<search_num[0], THREAD_NUM>>>(query_lnode, node_list, id_list, query_qid, data_d, qid_list,
+									  init_result_id, init_result_dis, data_info, dis_k, qresult_idx, search_num, data_s, size_s);
+cudaDeviceSynchronize();
+cudaStatus = cudaGetLastError();
+if (cudaStatus != cudaSuccess)
+fprintf(stderr, "leafProcess error: %s\n", cudaGetErrorString(cudaStatus));
+
+result_num[0] = thrust::reduce(thrust::device, qresult_idx, qresult_idx + (search_num[0] * MAX_SIZE), 0);
+// +++ VRAM METRIC: Update peak after thrust::reduce +++
+CHECK(cudaDeviceSynchronize());
+CHECK(cudaMemGetInfo(&free_mem_baseline, &total_mem_baseline));
+current_used_mem = total_mem_baseline - free_mem_baseline;
+if (current_used_mem > peak_used_mem) peak_used_mem = current_used_mem;
+// +++ End VRAM +++
+
+// printf("result num: %d\n", result_num[0]);
+CHECK(cudaMalloc((void **)&result_id_total, result_num[0] * sizeof(int)));
+total_allocated_vram += (long long)result_num[0] * sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&result_id_idx, result_num[0] * sizeof(int)));
+total_allocated_vram += (long long)result_num[0] * sizeof(int); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&result_dis_total, result_num[0] * sizeof(float)));
+total_allocated_vram += (long long)result_num[0] * sizeof(float); // +++ VRAM METRIC +++
+CHECK(cudaMalloc((void **)&result_dis_code, result_num[0] * sizeof(double)));
+total_allocated_vram += (long long)result_num[0] * sizeof(double); // +++ VRAM METRIC +++
+
+// +++ VRAM METRIC: Update peak after result alloc block +++
+CHECK(cudaDeviceSynchronize());
+CHECK(cudaMemGetInfo(&free_mem_baseline, &total_mem_baseline));
+current_used_mem = total_mem_baseline - free_mem_baseline;
+if (current_used_mem > peak_used_mem) peak_used_mem = current_used_mem;
+// +++ End VRAM +++
+
+getQresultCount<<<(qnum_leaf - 1) / THREAD_NUM + 1, THREAD_NUM>>>(qnum_leaf, qnode_count, qnode_count_prefix,
+														  qresult_count, qresult_idx);
+cudaDeviceSynchronize();
+thrust::exclusive_scan(thrust::device, qresult_count, qresult_count + qnum_leaf, qresult_count_prefix);
+thrust::inclusive_scan(thrust::device, qresult_idx, qresult_idx + search_num[0] * MAX_SIZE, qresult_idx);
+// +++ VRAM METRIC: Update peak after thrust scans +++
+CHECK(cudaDeviceSynchronize());
+CHECK(cudaMemGetInfo(&free_mem_baseline, &total_mem_baseline));
+current_used_mem = total_mem_baseline - free_mem_baseline;
+if (current_used_mem > peak_used_mem) peak_used_mem = current_used_mem;
+// +++ End VRAM +++
+
+mergeResultKnn<<<(search_num[0] * MAX_SIZE - 1) / THREAD_NUM + 1, THREAD_NUM>>>(qresult_idx,
+																		init_result_id, init_result_dis, search_num, result_id_total, result_dis_total, result_dis_code,
+																		query_qid, result_id_idx);
+cudaDeviceSynchronize();
+cudaStatus = cudaGetLastError();
+if (cudaStatus != cudaSuccess)
+fprintf(stderr, "mergeResultKnn error: %s\n", cudaGetErrorString(cudaStatus));
+
+int rnum = result_num[0];
+thrust::sort_by_key(thrust::device, result_dis_code, result_dis_code + rnum, result_id_idx);
+// +++ VRAM METRIC: Update peak after thrust::sort_by_key +++
+CHECK(cudaDeviceSynchronize());
+CHECK(cudaMemGetInfo(&free_mem_baseline, &total_mem_baseline));
+current_used_mem = total_mem_baseline - free_mem_baseline;
+if (current_used_mem > peak_used_mem) peak_used_mem = current_used_mem;
+// +++ End VRAM +++
+
+getKnnResult<<<qnum_leaf, THREAD_NUM>>>(result_id_total, result_dis_total, result_id_idx,
+								result_id, result_dis, qresult_count, qresult_count_prefix, k);
+cudaDeviceSynchronize();
+cudaStatus = cudaGetLastError();
+if (cudaStatus != cudaSuccess)
+fprintf(stderr, "getKnnResult error: %s\n", cudaGetErrorString(cudaStatus));
+
+// METRIC: Stop timer for search (part 2)
+auto e = std::chrono::high_resolution_clock::now();
+std::chrono::duration<float> diff = e - s;
+time_search += diff.count();
+
+for (int j = 0; j < qnum_leaf; j++)
+{
+fprintf(fcost, "%f ", result_dis[j * k + k - 1]);
+fflush(fcost);
+}
+
+// METRIC: Start timer for search (part 3: cleanup batch)
+s = std::chrono::high_resolution_clock::now();
+cudaFree(init_result_id);
+cudaFree(init_result_dis);
+cudaFree(qresult_idx);
+cudaFree(query_lnode);
+cudaFree(query_qid);
+cudaFree(result_id_total);
+cudaFree(result_dis_total);
+cudaFree(result_dis_code);
+cudaFree(result_id_idx);
+e = std::chrono::high_resolution_clock::now();
+diff = e - s;
+time_search += diff.count();
+// METRIC: End timer for search (part 3)
+}
+
+// +++ VRAM METRIC: Final peak check before final cleanup +++
+CHECK(cudaDeviceSynchronize());
+CHECK(cudaMemGetInfo(&free_mem_baseline, &total_mem_baseline));
+current_used_mem = total_mem_baseline - free_mem_baseline;
+if (current_used_mem > peak_used_mem) peak_used_mem = current_used_mem;
+
+printf("\n--- Peak VRAM Usage Report (kNN V1) ---\n");
+printf("Total VRAM Requested (Sum of cudaMallocs): %lld bytes (%.2f MB)\n", total_allocated_vram, (double)total_allocated_vram / (1024 * 1024));
+printf("Baseline Used VRAM (Before function):     %lld bytes (%.2f MB)\n", (long long)baseline_used_mem, (double)baseline_used_mem / (1024 * 1024));
+printf("Peak Used VRAM (During function):         %lld bytes (%.2f MB)\n", (long long)peak_used_mem, (double)peak_used_mem / (1024 * 1024));
+printf("Peak VRAM Usage (By this function):       %lld bytes (%.2f MB)\n", (long long)(peak_used_mem - baseline_used_mem), (double)(peak_used_mem - baseline_used_mem) / (1024 * 1024));
+printf("------------------------------------------\n");
+// +++ End VRAM Report +++
+
+// METRIC: Start timer for search (part 4: final cleanup)
+s = std::chrono::high_resolution_clock::now();
+cudaFree(query_node_list);
+cudaFree(search_num);
+cudaFree(result_num);
+cudaFree(qnode_count);
+cudaFree(qnode_count_prefix);
+cudaFree(qnode_idx);
+cudaFree(qp_dis);
+cudaFree(qp_id);
+cudaFree(qp_dis_code);
+cudaFree(dis_k);
+cudaFree(qresult_count);
+cudaFree(qresult_count_prefix);
+cudaFree(result_id);
+cudaFree(result_dis);
+e = std::chrono::high_resolution_clock::now();
+diff = e - s;
+time_search += diff.count();
+// METRIC: End timer for search (part 4)
 }
